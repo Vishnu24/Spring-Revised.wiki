@@ -1,7 +1,5 @@
 # Spring - Java Based Configuration
 
-Reference
-* https://www.tutorialspoint.com/spring/spring_java_based_configuration.htm
 
 ### @Configuration & @Bean Annotations
 Annotating a class with the **@Configuration** indicates that the class can be used by the Spring IoC container as a source of bean definitions. The @Bean annotation tells Spring that a method annotated with **@Bean** will return an object that should be registered as a bean in the Spring application context. The simplest possible **@Configuration **class would be as follows
@@ -35,3 +33,7 @@ public class ConfigB {
    }
 }
 ````
+
+
+Reference
+* https://www.tutorialspoint.com/spring/spring_java_based_configuration.htm
