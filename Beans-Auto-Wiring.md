@@ -15,3 +15,14 @@ The Spring container can **autowire **relationships between collaborating beans 
 
 **5. autodetect**
 Spring first tries to wire using autowire by constructor, if it does not work, Spring tries to autowire by byType.
+
+You can use byType or constructor autowiring mode to wire arrays and other typed-collections.
+
+### Limitations with autowiring
+**Overriding possibility**
+You can still specify dependencies using <constructor-arg> and <property> settings which will always override autowiring.
+**Primitive data types**
+You cannot autowire so-called simple properties such as primitives, Strings, and Classes.
+
+**Confusing nature**
+Autowiring is less exact than explicit wiring, so if possible prefer using explict wiring.
