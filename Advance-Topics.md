@@ -1,0 +1,1 @@
+* [JMS](https://www.theserverside.com/definition/Java-Message-Service-JMS)
