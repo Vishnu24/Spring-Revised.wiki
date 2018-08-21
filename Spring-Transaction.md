@@ -91,5 +91,27 @@ What do these dirty reads, phantom reads, or repeatable reads mean.
 1. **TransactionDefinition.PROPAGATION_REQUIRED** Supports a current transaction; creates a new one if none exists.	
 1. **TransactionDefinition.PROPAGATION_REQUIRES_NEW** Creates a new transaction, suspending the current transaction if one exists.	
 1. **TransactionDefinition.PROPAGATION_SUPPORTS** Supports a current transaction; executes non-transactionally if none exists.
+
+### TransactionStatus 
+The TransactionStatus interface provides a simple way for transactional code to control transaction execution and query transaction status.
+````
+public interface TransactionStatus extends SavepointManager {
+
+//This method returns true in case the present transaction is new.
+   boolean isNewTransaction();
+
+/This method returns whether this transaction internally carries a savepoint, i.e., has been created as nested transaction //based on a savepoint.
+   boolean hasSavepoint();
+
+
+//This method returns whether the transaction has been marked as rollback-only.
+   boolean isRollbackOnly();
+//This method sets the transaction as rollback-only.
+   void setRollbackOnly();
+
+//This method returns whether this transaction is completed, i.e., whether it has already been committed or rolled back.
+   boolean isCompleted();
+}
+````
 Reference
 *  [ Spring Transaction](https://www.tutorialspoint.com/spring/spring_transaction_management.htm)
