@@ -113,5 +113,13 @@ public interface TransactionStatus extends SavepointManager {
    boolean isCompleted();
 }
 ````
+
+### @Transactional: Service or DAO Layer?
+* The Service is the best place for putting @Transactional, service layer should hold the detail-level use case behavior for a user interaction that would logically go in a transaction.
+* There are a lot of CRUD applications that don't have any significant business logic for them having a service layer that just passes data through between the controllers and data access objects is not useful. In these cases we can put transaction annotation on Dao.
+* So in practice you can put them in either place, it's up to you.
+* Also if you put @Transactional in DAO layer and if your DAO layer is getting resused by different services then it will be difficult to put it on DAO layer as different services may have different requirements.
+* If your service layer is retrieving objects using Hibernate and let's say you have lazy initializations in your domain object definition then you need to have a transaction open in service layer else you will face LazyInitializationException thrown by the ORM.
+* Consider another example where your Service layer may call two different DAO methods to perform DB operations. If your first DAO operation failed  then other two may be still passed and you will end up inconsistent DB state. Annotating Service layer can save you from such situations.
 Reference
 *  [ Spring Transaction](https://www.tutorialspoint.com/spring/spring_transaction_management.htm)
